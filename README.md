@@ -1,6 +1,6 @@
 # SUITABLE MCP Documentation
 
-SUITABLE is the MCP server for the ABLE Labs SUITABLE 8-channel liquid handler. An AI assistant uses it to design liquid-handling protocols, check them against the instrument's rules, simulate them, and run a closed-loop colour-matching workflow.
+SUITABLE is the MCP server for the ABLE Labs SUITABLE 8-channel liquid handler. An AI assistant uses it to write pipetting protocols in plain language. In this first release it builds a protocol from basic steps and simulates the run; labware and deck selection, rule verification and export to the SUITABLE app are in development. The server also includes a closed-loop colour-matching demonstration.
 
 This page describes the hosted simulator. No instrument is connected to it, so nothing moves in a lab. Every reply starts with `SIMULATOR (no device)`.
 
@@ -15,13 +15,13 @@ This page describes the hosted simulator. No instrument is connected to it, so n
 
 ## What you can do
 
-**Design and check a protocol**
+**Build and simulate a protocol**
 
 - `create_protocol`, `add_step`
 - `validate_protocol`, `simulate_protocol`
 - Step types: `pick_up_tip`, `aspirate`, `dispense`, `mix`, `drop_tip`, `wait`, `move`
 
-**Colour-matching loop**
+**Colour-matching loop (demonstration)**
 
 - `show_color_palette`, `check_target_reachability`: choose a target colour and see whether the inks can reach it
 - `suggest_recipes`: proposes dye recipes for the next round
@@ -52,13 +52,14 @@ On a real instrument, tools that move it do not run on the AI assistant's reques
 3. "I want to make teal. Use the loop name teal1. Check whether it is reachable, suggest recipes for round 1, check the round, execute it, then read the plate colours."
 4. "Suggest recipes for round 2." The tools propose the next round from the readings.
 
-Give each colour-matching loop a name (letters, digits, `-` and `_`, up to 24 characters). The server keeps your loops apart from other accounts' loops by that name.
+Give each colour-matching loop a name (letters, digits, `-` and `_`, up to 24 characters), and use a new name when you repeat the test: a loop that already has a round 1 continues at round 2. The server keeps your loops apart from other accounts' loops by that name.
 
 ## Limits
 
 **What the simulator is**
 
-- Colour readings are a placeholder for now: every well reads as neutral grey (about L 50, a 0, b 0), the reachability check answers "GUIDE UNAVAILABLE", and the loop does not converge. The loop shows the tool flow, not a colour result. A simulated colour-mixing model is planned.
+- Protocol authoring is basic for now: seven step types, with no labware or deck selection, rule verification or app export. `validate_protocol` checks the shape of a protocol, not the instrument's rules: a step without a location passes.
+- Colour readings are a placeholder for now: every well reads as neutral grey (about L 50, a 0, b 0), the reachability check answers "GUIDE UNAVAILABLE" or, once a few wells have been read, "UNREACHABLE", and the loop does not converge. The loop shows the tool flow, not a colour result. A simulated colour-mixing model is planned.
 - Passing on the simulator does not make a run safe on a real instrument. The real deck, tips and server checks happen only on the instrument.
 
 **Shared between all accounts**
