@@ -50,7 +50,7 @@ On a real instrument, tools that move it do not run on the AI assistant's reques
 1. "Check the device status."
 2. "Create a protocol named demo. Add these steps: pick up tips, aspirate 50 µL, dispense 50 µL, drop tips. Then validate and simulate it."
 3. "I want to make teal. Use the loop name teal1. Check whether it is reachable, suggest recipes for round 1, check the round, execute it, then read the plate colours."
-4. "Suggest recipes for round 2." The loop continues until the tools say it has converged.
+4. "Suggest recipes for round 2." The tools propose the next round from the readings.
 
 Give each colour-matching loop a name (letters, digits, `-` and `_`, up to 24 characters). The server keeps your loops apart from other accounts' loops by that name.
 
@@ -58,7 +58,7 @@ Give each colour-matching loop a name (letters, digits, `-` and `_`, up to 24 ch
 
 **What the simulator is**
 
-- Colour readings are simulated. They show how the loop works and do not predict a real result.
+- Colour readings are a placeholder for now: every well reads as neutral grey (about L 50, a 0, b 0), the reachability check answers "GUIDE UNAVAILABLE", and the loop does not converge. The loop shows the tool flow, not a colour result. A simulated colour-mixing model is planned.
 - Passing on the simulator does not make a run safe on a real instrument. The real deck, tips and server checks happen only on the instrument.
 
 **Shared between all accounts**
@@ -82,7 +82,7 @@ Give each colour-matching loop a name (letters, digits, `-` and `_`, up to 24 ch
 
 | Date | Change |
 |---|---|
-| 2026-12-04 | Open to any Google account. 21 tools. The simulator runs a round without approval. Each account's colour-matching loops are kept apart. Per-account limits |
+| 2026-12-04 | Open to any Google account. 21 tools. The simulator runs a round without approval. Each account's colour-matching loops are kept apart. Per-account limits. Colour readings are a grey placeholder |
 | 2026-12-03 | Product tool list (27 tools) and instructions. Replies in English |
 | 2026-11-09 | Status page for the colour loop, declarative new-plate and new-tip-box tools |
 | 2026-11-05 | Tip-box state and start column, lamp control |
