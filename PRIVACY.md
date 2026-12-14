@@ -1,55 +1,85 @@
 # Privacy Policy: ABLE Labs MCP Services
 
-Effective date: 3 December 2026
+Effective date: 14 December 2026
 
-ABLE Labs, Inc. ("ABLE Labs", "we") provides MCP services that let an AI assistant design, check, simulate and, where an instrument is connected, run liquid-handling protocols on ABLE Labs instruments. This policy explains what data these services collect, why, and how long we keep it.
+**Interim version.** This is an interim policy. It describes what the two hosted simulator servers do today. It has not yet been reviewed by legal counsel, and we may change it after that review. We will post every change on this page.
+
+ABLE Labs, Inc. ("ABLE Labs", "we") provides MCP services that let an AI assistant design, check and simulate liquid-handling protocols for ABLE Labs instruments. This policy explains what data these services collect, why, and how long we keep it.
 
 ## 1. Services covered
 
-- **Hosted simulator.** A server run by ABLE Labs. It designs and simulates protocols. No instrument is connected.
-- **Instrument-connected server.** A server connected to a specific ABLE Labs instrument. Tools that move the instrument need approval from an on-site operator.
+This policy covers two hosted simulator servers that ABLE Labs runs:
+
+- **SUITABLE simulator.** It designs and simulates protocols for the SUITABLE liquid handler. It also runs a colour-matching loop on a virtual plate.
+- **NOTABLE simulator.** It designs and simulates protocols for the NOTABLE liquid handler. It can save protocols as files.
+
+No instrument is connected to either server. Both are open to any Google account with a verified e-mail address.
+
+Servers that are connected to an instrument are not covered by this policy.
 
 ## 2. Data we collect
 
-| Data | Source | Purpose |
-|---|---|---|
-| Google account e-mail address | Google, when you sign in | To check that you are allowed to use the service and to record who called each tool |
-| Google account identifier | Google, when you sign in | To tell users apart and to decide who holds approval and instrument control |
-| Protocols you create | Your requests through the AI assistant | To validate, simulate, run and reopen them |
-| Command records (tool name, time, caller, result summary) | Created by the server | Traceability and safety of instrument operation |
-| Run results (dispensing records, colour readings) | The simulator or the instrument | To show you the results |
-| Plate images | The instrument camera (instrument-connected server only) | Colour measurement |
-| Access logs (time, IP address, request path) | Created by the web server | Troubleshooting and security |
+**Sign-in.** You sign in with Google. For each sign-in, Google tells our server your e-mail address, your Google account identifier, and whether the e-mail address is verified. We only accept accounts whose e-mail address is verified. We do not store your sign-in token. We send it to Google to check it, and keep only a one-way fingerprint of it, together with your e-mail address and account identifier, in server memory for a short time.
 
-We do not store sign-in tokens. They are used in server memory only.
+**SUITABLE simulator**
 
-We do not receive or store your conversation with the AI assistant. The conversation stays with the AI service you use. Our server receives only the tool calls that the assistant sends.
+| Data | Source | Purpose | Where it is kept |
+|---|---|---|---|
+| E-mail address | Google, when you sign in | To record who made each call | Command log (on the server disk) and system log |
+| Command log: for each tool call, the time, the tool name, a shortened summary of what you asked for (long text and long lists are cut), and a short summary of the reply | Created by the server | Traceability and troubleshooting | On the server disk |
+| Colour-loop results: the readings and results of each round, and the report and swatch pages that show them | Created by the server | To show you your results. The readings, without account or loop names, are also used for the colour palette and the reachability guide of every account | On the server disk. The name of your loop carries a short code made from your Google account identifier, not your e-mail address |
+| Protocols you create | Your requests through the AI assistant | To check, simulate and export them | The protocol itself is kept in server memory only and is lost when the server restarts. A shortened copy of each `create_protocol` and `add_step` request (steps, wells, volumes, names; long text and long lists are cut) is also written to the command log on the server disk |
+
+The plate and the tip box on the SUITABLE simulator are shared by every account. Plate colours are values of a virtual mixing model, not measurements of real dyes.
+
+**NOTABLE simulator**
+
+| Data | Source | Purpose | Where it is kept |
+|---|---|---|---|
+| Open protocols (drafts) | Your requests through the AI assistant | To check and simulate them | In server memory only. A draft closes after 24 hours without use, and all drafts are lost when the server restarts |
+| Protocols you save as files | Your request to save | To let you open them again later | On the server disk, in a folder named by a code made from your Google account identifier. Each file also records your e-mail address as its creator. The limit is 20 files per account |
+
+The NOTABLE simulator does not keep a command log. Its system log does not contain e-mail addresses. It can contain the name of a protocol file you save or delete, and error messages.
+
+**Both servers**
+
+| Data | Source | Purpose | Where it is kept |
+|---|---|---|---|
+| Access logs (time, IP address, request path, response status, client software) | Created by the web server | Troubleshooting and security | On the server disk. The Google Cloud load balancer in front of the servers also writes a request log for every request (time, IP address, host and path, client software, referrer, response status and size) to Google Cloud Logging. It does not contain the request body or your sign-in token |
+| System log (service messages such as refused sign-ins, rate-limit refusals and session limits; on the SUITABLE simulator also one line per tool call with the tool name, your e-mail address and the outcome) | Created by the servers | Troubleshooting and security | On the server disk |
+
+Text that you or your AI assistant put into a tool call, such as a protocol name or a note, can appear in the records above. Please do not put personal data or confidential information into protocols.
+
+We do not receive or store your conversation with the AI assistant. The conversation stays with the AI service you use. Our servers receive only the tool calls that the assistant sends. The replies of our servers go back to that AI service, which handles them under its own policy.
 
 ## 3. How we use data
 
-We use the data only to provide and secure the service: signing you in, running your requests, keeping records of instrument operation, and fixing faults. We do not sell personal data and we do not use it for advertising.
+We use the data only to provide and secure the service: signing you in, running your requests, showing your results, keeping records of calls, and fixing faults. We do not sell personal data and we do not use it for advertising.
 
 ## 4. Where data is stored and who processes it
 
-Data is stored on Google Cloud in the Seoul region (South Korea). Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. We do not share personal data with other third parties, except where the law requires it.
+Both servers run on Google Cloud virtual machines in the Seoul region (South Korea). The load balancer in front of them is a global Google Cloud service: your connection ends at a Google location near you, and its request log is stored in Google Cloud Logging without a fixed region. Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. We do not share personal data with other third parties, except where the law requires it.
 
 ## 5. How long we keep data
 
 | Data | Retention |
 |---|---|
-| Protocols | 1 year after you last used the service |
-| Command records and run results | 1 year after you last used the service |
-| Plate images | 1 year after you last used the service |
-| Access logs | 90 days |
-| Allowed-list entry (e-mail address) | Until you or your organisation asks us to remove it |
+| SUITABLE protocols | The protocol: removed when the server restarts. The shortened copy in the command log: no fixed period yet, kept until we delete it |
+| NOTABLE open protocols (drafts) | Kept in memory only. Closed after 24 hours without use, and removed when the server restarts |
+| NOTABLE protocols you save as files | Until you delete them. You can ask your AI assistant to delete a saved file at any time |
+| Command log and colour-loop results (SUITABLE) | No fixed period yet. Kept until we delete them |
+| Access logs and system logs on the server disk (both servers) | No fixed period yet. Kept until we delete them |
+| Load balancer request log (Google Cloud Logging) | 30 days |
+
+We have not yet set fixed retention periods for the command log, the colour-loop results and the logs on the server disk, and the servers do not delete them automatically. We are working on this and will update this page when the periods are set.
 
 ## 6. Your choices
 
-You can ask us to show, correct or delete your data, or to remove your account from the allowed list, by writing to info@ablelabsinc.com. We answer within 30 days.
+You can delete a protocol you saved on the NOTABLE simulator at any time by asking the AI assistant to delete it. You can also ask us to show or delete your data by writing to info@ablelabsinc.com. We will reply within 30 days and tell you what we can do. The SUITABLE command log is an append-only record, so today we cannot remove single entries from it.
 
 ## 7. Security
 
-Access requires Google sign-in over an encrypted connection. Access to the servers is limited to the ABLE Labs staff who operate them. Tools that move an instrument need approval from an on-site operator on a separate page.
+Access requires Google sign-in over an encrypted connection. Access to the servers is restricted to authorised ABLE Labs staff. Other accounts cannot open your protocols and cannot see your loop names. The simulated plate, the tip box and the colour readings (without names) are shared by all accounts on the SUITABLE simulator.
 
 ## 8. Changes to this policy
 
