@@ -1,6 +1,6 @@
 # Privacy Policy: ABLE Labs MCP Services
 
-[SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
+[Home](/) · [SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
 
 Effective date: 14 December 2026
 

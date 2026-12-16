@@ -1,12 +1,10 @@
 # SUITABLE MCP Documentation
 
-[SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
+[Home](/) · [SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
 
-SUITABLE is the MCP server for the ABLE Labs SUITABLE 8-channel liquid handler. An AI assistant uses it to write pipetting protocols in plain language. It writes a protocol in the SUITABLE app's step model, looks up labware and tip types in a catalogue, checks the protocol against the app's rules, dry-runs it and exports it as a file the SUITABLE app can import. The server also includes a closed-loop colour-matching demonstration.
+SUITABLE is the MCP server for the ABLE Labs SUITABLE 8-channel liquid handler. With it, an AI assistant writes a pipetting protocol from a plain-language request: it picks labware and tip types from the instrument's catalogue, builds the protocol in the SUITABLE app's step model, verifies it against the app's rules, simulates it, and exports it as a file the SUITABLE app can import. The server also includes a closed-loop colour-matching demonstration.
 
-This page describes the hosted simulator. No instrument is connected to it, so nothing moves in a lab. Every reply starts with `SIMULATOR (no device)`.
-
-For the NOTABLE simulator, see [NOTABLE.md](NOTABLE.md).
+This page describes the hosted simulator. No instrument is connected to it, and nothing is ever run on a device. Every reply starts with `SIMULATOR (no device)`.
 
 ## Connect
 
