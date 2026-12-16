@@ -1,5 +1,7 @@
 # Privacy Policy: ABLE Labs MCP Services
 
+[SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
+
 Effective date: 14 December 2026
 
 **Interim version.** This is an interim policy. It describes what the two hosted simulator servers do today. It has not yet been reviewed by legal counsel, and we may change it after that review. We will post every change on this page.

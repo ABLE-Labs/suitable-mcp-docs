@@ -1,5 +1,7 @@
 # NOTABLE MCP Documentation
 
+[SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
+
 NOTABLE is the MCP server for the ABLE Labs NOTABLE 8-channel liquid handler. An AI assistant uses it to write a liquid-handling protocol in plain language, check it against the deck layout and the instrument's rules, simulate it, and export it as a file in the NOTABLE app's import format.
 
 This page describes the hosted simulator. No instrument is connected to it, and nothing is ever run on a device. Running the instrument is not part of this server. Every tool reply starts with `SIMULATOR (hosted simulator: no device behind this server)`.
