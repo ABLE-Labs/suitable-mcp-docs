@@ -2,20 +2,21 @@
 
 [Home](/) · [SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
 
-Effective date: 14 December 2026
+Effective date: 20 December 2026
 
-**Interim version.** This is an interim policy. It describes what the two hosted simulator servers do today. It has not yet been reviewed by legal counsel, and we may change it after that review. We will post every change on this page.
+**Interim version.** This is an interim policy. It describes what the three hosted simulator servers do today. It has not yet been reviewed by legal counsel, and we may change it after that review. We will post every change on this page.
 
 ABLE Labs, Inc. ("ABLE Labs", "we") provides MCP services that let an AI assistant design, check and simulate liquid-handling protocols for ABLE Labs instruments. This policy explains what data these services collect, why, and how long we keep it.
 
 ## 1. Services covered
 
-This policy covers two hosted simulator servers that ABLE Labs runs:
+This policy covers three hosted simulator servers that ABLE Labs runs:
 
 - **SUITABLE simulator.** It designs and simulates protocols for the SUITABLE liquid handler. It also runs a colour-matching loop on a virtual plate.
 - **NOTABLE simulator.** It designs and simulates protocols for the NOTABLE liquid handler. It can save protocols as files.
+- **NOTABLE-96 simulator.** It designs and simulates protocols for the NOTABLE-96 liquid handler. It can save protocols as files.
 
-No instrument is connected to either server. Both are open to any Google account with a verified e-mail address.
+No instrument is connected to any of these servers. All are open to any Google account with a verified e-mail address.
 
 Servers that are connected to an instrument are not covered by this policy.
 
@@ -34,16 +35,18 @@ Servers that are connected to an instrument are not covered by this policy.
 
 The plate and the tip box on the SUITABLE simulator are shared by every account. Plate colours are values of a virtual mixing model, not measurements of real dyes.
 
-**NOTABLE simulator**
+**NOTABLE and NOTABLE-96 simulators**
+
+The two servers are separate. Each keeps its own data as described below.
 
 | Data | Source | Purpose | Where it is kept |
 |---|---|---|---|
 | Open protocols (drafts) | Your requests through the AI assistant | To check and simulate them | In server memory only. A draft closes after 24 hours without use, and all drafts are lost when the server restarts |
 | Protocols you save as files | Your request to save | To let you open them again later | On the server disk, in a folder named by a code made from your Google account identifier. Each file also records your e-mail address as its creator. The limit is 20 files per account |
 
-The NOTABLE simulator does not keep a command log. Its system log does not contain e-mail addresses. It can contain the name of a protocol file you save or delete, and error messages.
+The NOTABLE and NOTABLE-96 simulators do not keep a command log. Their system logs do not contain e-mail addresses. They can contain the name of a protocol file you save or delete, and error messages.
 
-**Both servers**
+**All servers**
 
 | Data | Source | Purpose | Where it is kept |
 |---|---|---|---|
@@ -60,24 +63,24 @@ We use the data only to provide and secure the service: signing you in, running 
 
 ## 4. Where data is stored and who processes it
 
-Both servers run on Google Cloud virtual machines in the Seoul region (South Korea). The load balancer in front of them is a global Google Cloud service: your connection ends at a Google location near you, and its request log is stored in Google Cloud Logging without a fixed region. Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. We do not share personal data with other third parties, except where the law requires it.
+All servers run on Google Cloud virtual machines in the Seoul region (South Korea). The load balancer in front of them is a global Google Cloud service: your connection ends at a Google location near you, and its request log is stored in Google Cloud Logging without a fixed region. Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. We do not share personal data with other third parties, except where the law requires it.
 
 ## 5. How long we keep data
 
 | Data | Retention |
 |---|---|
 | SUITABLE protocols | The protocol: removed when the server restarts. The shortened copy in the command log: no fixed period yet, kept until we delete it |
-| NOTABLE open protocols (drafts) | Kept in memory only. Closed after 24 hours without use, and removed when the server restarts |
-| NOTABLE protocols you save as files | Until you delete them. You can ask your AI assistant to delete a saved file at any time |
+| NOTABLE and NOTABLE-96 open protocols (drafts) | Kept in memory only. Closed after 24 hours without use, and removed when the server restarts |
+| NOTABLE and NOTABLE-96 protocols you save as files | Until you delete them. You can ask your AI assistant to delete a saved file at any time |
 | Command log and colour-loop results (SUITABLE) | No fixed period yet. Kept until we delete them |
-| Access logs and system logs on the server disk (both servers) | No fixed period yet. Kept until we delete them |
+| Access logs and system logs on the server disk (all servers) | No fixed period yet. Kept until we delete them |
 | Load balancer request log (Google Cloud Logging) | 30 days |
 
 We have not yet set fixed retention periods for the command log, the colour-loop results and the logs on the server disk, and the servers do not delete them automatically. We are working on this and will update this page when the periods are set.
 
 ## 6. Your choices
 
-You can delete a protocol you saved on the NOTABLE simulator at any time by asking the AI assistant to delete it. You can also ask us to show or delete your data by writing to info@ablelabsinc.com. We will reply within 30 days and tell you what we can do. The SUITABLE command log is an append-only record, so today we cannot remove single entries from it.
+You can delete a protocol you saved on the NOTABLE or NOTABLE-96 simulator at any time by asking the AI assistant to delete it. You can also ask us to show or delete your data by writing to info@ablelabsinc.com. We will reply within 30 days and tell you what we can do. The SUITABLE command log is an append-only record, so today we cannot remove single entries from it.
 
 ## 7. Security
 
