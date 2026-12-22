@@ -2,7 +2,7 @@
 
 [Home](/) · [SUITABLE](/SUITABLE) · [NOTABLE](/NOTABLE) · [Privacy](/PRIVACY)
 
-Effective date: 20 December 2026
+Effective date: 22 December 2026
 
 **Interim version.** This is an interim policy. It describes what the three hosted simulator servers do today. It has not yet been reviewed by legal counsel, and we may change it after that review. We will post every change on this page.
 
@@ -22,7 +22,7 @@ Servers that are connected to an instrument are not covered by this policy.
 
 ## 2. Data we collect
 
-**Sign-in.** You sign in with Google. For each sign-in, Google tells our server your e-mail address, your Google account identifier, and whether the e-mail address is verified. We only accept accounts whose e-mail address is verified. We do not store your sign-in token. We send it to Google to check it, and keep only a one-way fingerprint of it, together with your e-mail address and account identifier, in server memory for a short time.
+**Sign-in.** You sign in with Google. For each sign-in, Google tells our server your e-mail address, your Google account identifier, and whether the e-mail address is verified. We only accept accounts whose e-mail address is verified. We do not store your sign-in token. We send it to Google to check it, and keep only a one-way fingerprint of it, together with your e-mail address and account identifier, in server memory for a short time. On the hosted simulators you can also connect by entering only the server address. In that case our server runs the Google sign-in for you and keeps a sign-in record, described in the tables below.
 
 **SUITABLE simulator**
 
@@ -32,6 +32,8 @@ Servers that are connected to an instrument are not covered by this policy.
 | Command log: for each tool call, the time, the tool name, a shortened summary of what you asked for (long text and long lists are cut), and a short summary of the reply | Created by the server | Traceability and troubleshooting | On the server disk |
 | Colour-loop results: the readings and results of each round, and the report and swatch pages that show them | Created by the server | To show you your results. The readings, without account or loop names, are also used for the colour palette and the reachability guide of every account | On the server disk. The name of your loop carries a short code made from your Google account identifier, not your e-mail address |
 | Protocols you create | Your requests through the AI assistant | To check, simulate and export them | The protocol itself is kept in server memory only and is lost when the server restarts. A shortened copy of each `create_protocol` and `add_step` request (steps, wells, volumes, names; long text and long lists are cut) is also written to the command log on the server disk |
+| Sign-in record (only when you connect by server address): your e-mail address, your Google account identifier, the identifier of the connecting application, an expiry time, and a one-way fingerprint of the renewal token | Google, when you sign in, and created by the server | To keep you signed in without asking Google again at every call | On the server disk. We do not store the renewal token itself, access tokens or Google tokens |
+| Registration of the connecting application (only when you connect by server address): its identifier, name and return address, the times it was registered and used, and the Google account identifier of the first account that signed in through it | The AI service you connect from, and created by the server | To let the application connect without a manual setup | On the server disk |
 
 The plate and the tip box on the SUITABLE simulator are shared by every account. Plate colours are values of a virtual mixing model, not measurements of real dyes.
 
@@ -43,6 +45,8 @@ The two servers are separate. Each keeps its own data as described below.
 |---|---|---|---|
 | Open protocols (drafts) | Your requests through the AI assistant | To check and simulate them | In server memory only. A draft closes after 24 hours without use, and all drafts are lost when the server restarts |
 | Protocols you save as files | Your request to save | To let you open them again later | On the server disk, in a folder named by a code made from your Google account identifier. Each file also records your e-mail address as its creator. The limit is 20 files per account |
+| Sign-in record (only when you connect by server address): your e-mail address, your Google account identifier, the identifier of the connecting application, an expiry time, and a one-way fingerprint of the renewal token | Google, when you sign in, and created by the server | To keep you signed in without asking Google again at every call | On the server disk. We do not store the renewal token itself, access tokens or Google tokens |
+| Registration of the connecting application (only when you connect by server address): its identifier, name and return address, the times it was registered and used, and the Google account identifier of the first account that signed in through it | The AI service you connect from, and created by the server | To let the application connect without a manual setup | On the server disk |
 
 The NOTABLE and NOTABLE-96 simulators do not keep a command log. Their system logs do not contain e-mail addresses. They can contain the name of a protocol file you save or delete, and error messages.
 
@@ -75,12 +79,16 @@ All servers run on Google Cloud virtual machines in the Seoul region (South Kore
 | Command log and colour-loop results (SUITABLE) | No fixed period yet. Kept until we delete them |
 | Access logs and system logs on the server disk (all servers) | No fixed period yet. Kept until we delete them |
 | Load balancer request log (Google Cloud Logging) | 30 days |
+| Sign-in record (hosted simulators) | Stops working 30 days after its last renewal. Each use of the connection renews it. An expired record is deleted from the disk within 6 hours after it expires |
+| Registration of the connecting application (hosted simulators) | No fixed period yet. Kept until we delete it, or until the server removes the oldest registrations to stay under its limit |
 
 We have not yet set fixed retention periods for the command log, the colour-loop results and the logs on the server disk, and the servers do not delete them automatically. We are working on this and will update this page when the periods are set.
 
 ## 6. Your choices
 
 You can delete a protocol you saved on the NOTABLE or NOTABLE-96 simulator at any time by asking the AI assistant to delete it. You can also ask us to show or delete your data by writing to info@ablelabsinc.com. We will reply within 30 days and tell you what we can do. The SUITABLE command log is an append-only record, so today we cannot remove single entries from it.
+
+To end a sign-in on a hosted simulator, remove the connector in your AI service; the record then expires and is deleted as described in section 5. You can also ask us to delete it.
 
 ## 7. Security
 
