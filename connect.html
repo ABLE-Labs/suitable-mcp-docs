@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Try ABLE Labs simulators in Claude</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--blue:#0092ca;--ink:#000;--line:#d9d9d9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.in{max-width:620px;margin:0 auto;padding:0 20px}
+header img{display:block;width:150px;height:auto;margin:18px 0}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs a{flex:1 1 auto;text-align:center;padding:12px 4px 9px;min-height:44px;color:#000;text-decoration:none;font-size:15px;font-weight:600;border-bottom:4px solid transparent}
+.tabs a[aria-current]{border-color:var(--blue)}
+.hero{background:var(--blue)}
+.hero .in{padding-top:26px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0 0 18px}
+.go{display:block;background:#000;color:#fff;text-align:center;text-decoration:none;font-size:20px;font-weight:700;padding:17px 16px;border-radius:12px}
+.hero .sub{font-size:15px;margin:12px 0 0}
+.hero .sub a{color:#000;font-weight:700;display:inline-block;padding:4px 0}
+.stuck{background:#fff;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.plate{display:block;width:100%;height:auto;margin-top:22px}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:34px 0 12px}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+ol li:last-child{border:0}
+ol b{display:block}
+ol .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#000;font-weight:700;text-align:center;line-height:30px;font-size:16px}
+.ask{background:#000;color:#fff;border-radius:12px;padding:18px}
+.ask p{margin:0 0 14px;font-size:19px;line-height:1.4;font-weight:600}
+button{font:inherit;max-width:100%;font-size:16px;font-weight:700;min-height:44px;padding:9px 18px;border-radius:10px;border:0;background:#fff;color:#000;cursor:pointer}
+#copyq,#copya{width:100%}button.out{border:2px solid #000}
+.notes{padding-left:20px;margin:0}.notes li{margin:0 0 9px}
+.seg{display:flex;border:2px solid #000;border-radius:10px;overflow:hidden;margin:0 0 14px}
+.seg button{flex:1;border-radius:0;padding:9px 4px;font-weight:600}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+.addr{overflow-wrap:anywhere;font-weight:600;margin:0 0 12px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 34px;font-size:15px}
+footer a{color:#000}
+a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
+</style></head><body>
+<header><div class="in"><img alt="ABLE Labs" width="480" height="95" src="data:image/png;base64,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"></div>
+<nav class="tabs in" id="tabs" aria-label="Simulator"><a href="#notable">NOTABLE</a><a href="#notable-96">NOTABLE-96</a><a href="#suitable">SUITABLE</a></nav></header>
+<main>
+<section class="hero"><div class="in">
+<h1>Try the <span data-t="name">NOTABLE</span> simulator in Claude</h1>
+<p>Ask in plain language. The simulator checks your protocol.</p>
+<a class="go" id="go" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=NOTABLE%20Simulator&amp;connectorUrl=https%3A%2F%2Fnotable-mcp-sim.ablelabsinc.com%2Fmcp">Add to Claude</a>
+<p class="sub" id="sub">Opens Claude in your browser.</p>
+<p class="stuck" id="stuck" role="status" hidden>Did nothing open? Check that the Claude app is installed and that you are signed in, then tap the button again.</p>
+<svg class="plate" id="plate" viewBox="0 0 580 230" role="img" aria-label="Drawing of a 96-well plate"></svg>
+</div></section>
+<div class="in">
+<h2>Three steps</h2>
+<ol>
+<li><span class="n">1</span><span><b>Add</b><span id="s1">Tap the button above. In Claude, tap Add.</span></span></li>
+<li><span class="n">2</span><span><b>Connect</b>Press Connect and sign in with Google.</span></li>
+<li><span class="n">3</span><span><b>Ask</b>Open a new chat and ask your first question.</span></li>
+</ol>
+<h2>A first question to try</h2>
+<div class="ask"><p id="q">Transfer 50 µL from a reservoir to a 96-well plate, then verify it.</p><button type="button" id="copyq">Copy the question</button></div>
+<h2>Good to know</h2>
+<ul class="notes">
+<li>This is a simulator. Nothing runs on an instrument.</li>
+<li>Claude’s Free plan holds one custom connector.</li>
+<li>On a Team or Enterprise plan, only an owner can add one. Please use our booth device instead.</li>
+<li>We keep your Google email address to keep you signed in. <a href="https://mcp-docs.ablelabsinc.com/PRIVACY" style="color:#000">Privacy policy</a></li>
+</ul>
+<h2>Using another device?</h2>
+<div class="seg" id="seg" role="group" aria-label="Your device"><button type="button" data-d="iphone">iPhone</button><button type="button" data-d="android">Android</button><button type="button" data-d="web">Computer</button></div>
+<p style="margin:0 0 6px">Or add this address in Claude as a custom connector:</p>
+<p class="addr" id="addr">https://notable-mcp-sim.ablelabsinc.com/mcp</p>
+<button type="button" class="out" id="copya">Copy the address</button>
+<footer>ABLE Labs, Inc. Claude is a product of Anthropic.</footer>
+</div></main>
+<script>
+{
+const P={
+ 'notable':{name:'NOTABLE',host:'notable-mcp-sim',q:'Transfer 50 µL from a reservoir to a 96-well plate, then verify it.',on:c=>c<3},
+ 'notable-96':{name:'NOTABLE-96',host:'notable96-mcp-sim',q:'Fill a 96-well plate with 50 µL per well, then verify it.',on:()=>true},
+ 'suitable':{name:'SUITABLE',host:'suitable-mcp-sim',q:'Transfer 50 µL from a reservoir to plate column 1, then verify it.',on:c=>c<1}};
+const D={
+ iphone:{link:(n,u)=>`claude://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${n}&connectorUrl=${u}`,store:'https://apps.apple.com/app/id6473753684',s1:'Tap the button above. In Claude, tap Add.'},
+ android:{link:(n,u)=>`claude://claude.ai/add-connector?name=${n}&url=${u}`,store:'https://play.google.com/store/apps/details?id=com.anthropic.claude',s1:'Tap the button above. In Claude, tap Add.'},
+ web:{link:(n,u)=>`https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${n}&connectorUrl=${u}`,s1:'Click the button above. In Claude, click Add. If you had to sign in first, click the button again.'}};
+const $=i=>document.getElementById(i),ua=navigator.userAgent;
+let dev=/android/i.test(ua)?'android':/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'iphone':'web',timer;
+const key=()=>{const k=location.hash.slice(1);return P[k]?k:'notable'};
+function show(){
+ const k=key(),p=P[k],d=D[dev],url=`https://${p.host}.ablelabsinc.com/mcp`;
+ clearTimeout(timer);$('stuck').hidden=true;
+ document.querySelector('[data-t=name]').textContent=p.name;
+ $('go').href=d.link(encodeURIComponent(p.name+' Simulator'),encodeURIComponent(url));
+ $('go').textContent=dev==='web'?'Add to Claude':'Open the Claude app';
+ $('sub').textContent=dev==='web'?'Opens Claude in your browser.':'No app yet? ';
+ if(d.store){const a=document.createElement('a');a.href=d.store;a.textContent='Get Claude';$('sub').append(a,', sign in, then come back here.')}
+ $('s1').textContent=d.s1;$('q').textContent=p.q;$('addr').textContent=url;
+ for(const a of $('tabs').children)a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.d===dev);
+ let s='<path d="M22 0H558a22 22 0 0 1 22 22V230H0V22A22 22 0 0 1 22 0Z" fill="#fff"/>';
+ for(let r=0;r<5;r++)for(let c=0;c<12;c++)s+=`<circle cx="${42+c*45}" cy="${40+r*45}" r="16" fill="${p.on(c)?'#0092ca':'#fff'}" stroke="#000" stroke-width="2.5"/>`;
+ $('plate').innerHTML=s;
+}
+$('go').addEventListener('click',()=>{if(dev!=='web'){clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)$('stuck').hidden=false},2500)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer)});
+$('seg').addEventListener('click',e=>{const d=e.target.dataset.d;if(d){dev=d;show();scrollTo({top:0})}});
+const copy=(b,src)=>{const t=b.textContent;b.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($(src).textContent);b.textContent='Copied'}
+ catch{getSelection().selectAllChildren($(src));b.textContent='Selected. Copy it from here'}
+ setTimeout(()=>b.textContent=t,2000)})};
+copy($('copyq'),'q');copy($('copya'),'addr');
+addEventListener('hashchange',show);show();
+}
+</script></body></html>
