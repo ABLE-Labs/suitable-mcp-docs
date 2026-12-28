@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:3px}
 <ol>
 <li><span class="n">1</span><span><b>Add</b><span id="s1">Tap the button above. In Claude, tap Add.</span></span></li>
 <li><span class="n">2</span><span><b>Connect</b>Press Connect and sign in with Google.</span></li>
-<li><span class="n">3</span><span><b>Ask</b>Open a new chat and ask your first question.</span></li>
+<li><span class="n">3</span><span><b>Ask</b><span id="s3">Open a new chat and ask your first question.</span></span></li>
 </ol>
 <h2>A first question to try</h2>
 <div class="ask"><p id="q">Transfer 50 µL from a reservoir to a 96-well plate, then verify it.</p><button type="button" id="copyq">Copy the question</button></div>
@@ -82,10 +82,13 @@ const P={
  'notable':{name:'NOTABLE',host:'notable-mcp-sim',q:'Transfer 50 µL from a reservoir to a 96-well plate, then verify it.',on:c=>c<3},
  'notable-96':{name:'NOTABLE-96',host:'notable96-mcp-sim',q:'Fill a 96-well plate with 50 µL per well, then verify it.',on:()=>true},
  'suitable':{name:'SUITABLE',host:'suitable-mcp-sim',q:'Transfer 50 µL from a reservoir to plate column 1, then verify it.',on:c=>c<1}};
+const web=(n,u)=>`claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${n}&connectorUrl=${u}`;
+// Android: name the app that opens the link, and fall back to the plain web link.
+const intent=(n,u,pkg)=>`intent://${web(n,u)}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent('https://'+web(n,u))};end`;
 const D={
  iphone:{link:(n,u)=>`claude://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${n}&connectorUrl=${u}`,store:'https://apps.apple.com/app/id6473753684',s1:'Tap the button above. In Claude, tap Add.'},
- android:{link:(n,u)=>`claude://claude.ai/add-connector?name=${n}&url=${u}`,store:'https://play.google.com/store/apps/details?id=com.anthropic.claude',s1:'Tap the button above. In Claude, tap Add.'},
- web:{link:(n,u)=>`https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=${n}&connectorUrl=${u}`,s1:'Click the button above. In Claude, click Add. If you had to sign in first, click the button again.'}};
+ android:{link:(n,u)=>intent(n,u,'com.android.chrome'),app:(n,u)=>intent(n,u,'com.anthropic.claude'),s1:'Tap the button above. Sign in to Claude if asked, then tap Add.'},
+ web:{link:(n,u)=>'https://'+web(n,u),s1:'Click the button above. In Claude, click Add. If you had to sign in first, click the button again.'}};
 const $=i=>document.getElementById(i),ua=navigator.userAgent;
 let dev=/android/i.test(ua)?'android':/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'iphone':'web',timer;
 const key=()=>{const k=location.hash.slice(1);return P[k]?k:'notable'};
@@ -93,10 +96,14 @@ function show(){
  const k=key(),p=P[k],d=D[dev],url=`https://${p.host}.ablelabsinc.com/mcp`;
  clearTimeout(timer);$('stuck').hidden=true;
  document.querySelector('[data-t=name]').textContent=p.name;
- $('go').href=d.link(encodeURIComponent(p.name+' Simulator'),encodeURIComponent(url));
- $('go').textContent=dev==='web'?'Add to Claude':'Open the Claude app';
- $('sub').textContent=dev==='web'?'Opens Claude in your browser.':'No app yet? ';
- if(d.store){const a=document.createElement('a');a.href=d.store;a.textContent='Get Claude';$('sub').append(a,', sign in, then come back here.')}
+ const n=encodeURIComponent(p.name+' Simulator'),u=encodeURIComponent(url),A=(h,s)=>{const a=document.createElement('a');a.href=h;a.textContent=s;return a};
+ $('go').href=d.link(n,u);
+ $('sub').textContent='';
+ if(dev==='iphone')$('sub').append('Opens the Claude app. No app yet? ',A(d.store,'Get Claude'),', sign in, then come back here.');
+ else if(dev==='android')$('sub').append('Opens Claude in your browser. ',A(d.app(n,u),'Try the Claude app instead'));
+ else $('sub').textContent='Opens Claude in your browser.';
+ $('stuck').replaceChildren(dev==='iphone'?'Did nothing open? Check that the Claude app is installed and that you are signed in, then tap the button again.':'No Add window? Copy the address at the bottom of this page. In Claude, open the connector settings and add it as a custom connector.');
+ $('s3').textContent=dev==='android'?'Open a new chat, here or in the Claude app with the same account, and ask your first question.':'Open a new chat and ask your first question.';
  $('s1').textContent=d.s1;$('q').textContent=p.q;$('addr').textContent=url;
  for(const a of $('tabs').children)a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.d===dev);
