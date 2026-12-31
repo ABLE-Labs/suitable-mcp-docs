@@ -16,9 +16,11 @@ This policy covers three hosted simulator servers that ABLE Labs runs:
 - **NOTABLE simulator.** It designs and simulates protocols for the NOTABLE liquid handler. It can save protocols as files.
 - **NOTABLE-96 simulator.** It designs and simulates protocols for the NOTABLE-96 liquid handler. It can save protocols as files.
 
-No instrument is connected to any of these servers. All are open to any Google account with a verified e-mail address.
+These servers run simulations. The SUITABLE and NOTABLE simulators are not connected to any instrument. The NOTABLE-96 simulator can also offer a **device link**, which connects your account to a NOTABLE-96 instrument. It is used only if you ask for it: you enter the 6-digit code shown on the computer next to the instrument, and a person at that computer allows the connection. If you do not use the device link, no instrument is involved.
 
-Servers that are connected to an instrument are not covered by this policy.
+All three servers are open to any Google account with a verified e-mail address.
+
+Other servers that are connected to an instrument are not covered by this policy.
 
 ## 2. Data we collect
 
@@ -50,6 +52,14 @@ The two servers are separate. Each keeps its own data as described below.
 
 The NOTABLE and NOTABLE-96 simulators do not keep a command log. Their system logs do not contain e-mail addresses. They can contain the name of a protocol file you save or delete, and error messages.
 
+**Device link (NOTABLE-96 simulator, only if you connect an instrument)**
+
+| Data | Source | Purpose | Where it is kept |
+|---|---|---|---|
+| The link between your account and the instrument: your Google account identifier, the instrument's name, and an identifier of the computer next to it | Created by the server when you enter the code | To send your requests to that instrument and to no other | In server memory only. The link ends when you or the person at the instrument disconnect, when the instrument's computer has been offline for 5 minutes, after 8 hours without a request to the instrument, or when the server restarts |
+| Requests to the instrument: the tool name, its input, your e-mail address and Google account identifier, and the protocol when you prepare a run | You, through the AI assistant | To show the person at the instrument who is asking, and to carry out the request | Passed on to the instrument's computer and not stored on the server disk. That computer shows your e-mail address on its screen, and its program window shows one line per request with your account identifier, the tool name and the first words of the reply. A protocol you prepare is saved in the instrument's app |
+| Connection records: when an instrument's computer registers, connects to an account or disconnects | Created by the server | Troubleshooting and security | In the system log on the server disk. They hold a shortened identifier of the instrument's computer and a one-way fingerprint of your account identifier, not your e-mail address |
+
 **All servers**
 
 | Data | Source | Purpose | Where it is kept |
@@ -67,7 +77,7 @@ We use the data only to provide and secure the service: signing you in, running 
 
 ## 4. Where data is stored and who processes it
 
-All servers run on Google Cloud virtual machines in the Seoul region (South Korea). The load balancer in front of them is a global Google Cloud service: your connection ends at a Google location near you, and its request log is stored in Google Cloud Logging without a fixed region. Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. We do not share personal data with other third parties, except where the law requires it.
+All servers run on Google Cloud virtual machines in the Seoul region (South Korea). The load balancer in front of them is a global Google Cloud service: your connection ends at a Google location near you, and its request log is stored in Google Cloud Logging without a fixed region. Google Cloud processes data on our behalf as our hosting provider. Google provides sign-in. If you use the device link, your requests and your e-mail address also go to the computer next to the instrument you connect. That computer is run by whoever operates the instrument: ABLE Labs, or the organisation that has it. We do not share personal data with other third parties, except where the law requires it.
 
 ## 5. How long we keep data
 
@@ -76,6 +86,8 @@ All servers run on Google Cloud virtual machines in the Seoul region (South Kore
 | SUITABLE protocols | The protocol: removed when the server restarts. The shortened copy in the command log: no fixed period yet, kept until we delete it |
 | NOTABLE and NOTABLE-96 open protocols (drafts) | Kept in memory only. Closed after 24 hours without use, and removed when the server restarts |
 | NOTABLE and NOTABLE-96 protocols you save as files | Until you delete them. You can ask your AI assistant to delete a saved file at any time |
+| Device link between your account and an instrument (NOTABLE-96) | Kept in memory only. Removed when the link ends, as described in section 2 |
+| Protocols saved in the instrument's app through the device link | Until the operator of the instrument deletes them |
 | Command log and colour-loop results (SUITABLE) | No fixed period yet. Kept until we delete them |
 | Access logs and system logs on the server disk (all servers) | No fixed period yet. Kept until we delete them |
 | Load balancer request log (Google Cloud Logging) | 30 days |
@@ -90,9 +102,13 @@ You can delete a protocol you saved on the NOTABLE or NOTABLE-96 simulator at an
 
 To end a sign-in on a hosted simulator, remove the connector in your AI service; the record then expires and is deleted as described in section 5. You can also ask us to delete it.
 
+To end a device link, ask the AI assistant to disconnect the instrument, or ask the person at the instrument to press Disconnect.
+
 ## 7. Security
 
 Access requires Google sign-in over an encrypted connection. Access to the servers is restricted to authorised ABLE Labs staff. Other accounts cannot open your protocols and cannot see your loop names. The simulated plate, the tip box and the colour readings (without names) are shared by all accounts on the SUITABLE simulator.
+
+With the device link, an instrument is connected to one account at a time, and only after a person at its computer allows it. Each run starts only after that person approves it on that computer. The connected account can pause or stop a run without a further approval.
 
 ## 8. Changes to this policy
 
